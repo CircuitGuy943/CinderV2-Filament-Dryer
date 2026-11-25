@@ -99,32 +99,33 @@ For routing the PCB, I mostly had to be careful with the high power traces for t
 <img src="Pictures\PCB\pcb_front_v2.png" alt="Image of main PCB Circuit" width=390/> <img src="Pictures\PCB\pcb_back_v2.png" alt="Image of main PCB Circuit" width=390/>
 <img src="Pictures\PCB\flex_heater_pcb1.png" alt="Image of main PCB Circuit" width=785/>
 
-
+---
 <br clear="all">
 
 
 
 ### Firmware:
+---
 <br clear="all">
 
 
 
 ### Specification:
-
+---
 Ask AI how to build a specification section.
 
 Power: 90W minimum, the heater and the PCB traces/MOSFETS are designed to comfortably run within those limits. So check the MOSFET specifications you are using if you want to modify power usage by changing the heaters.
 
 Voltage: The system is designed to run on my laptop charger, which supplies 19V, however as long as the 5V regulator and MOSFETS can run on the specified voltage, it could run higher. I also used 24V fans as that's closest to 19V. However BEWARE that running a higher voltage means you will have to modify the heater design AND check the traces/power specifications so the system can run the new power profile.
 
+---
 <br clear="all">
 
 ### Future Improvements:
-
+---
 There were many design issues I found during assembly and use. Some of them were pretty small and quickly fixable whereas others were more or less a redesign the whole thing situation. I've outlined some of the main ones below. Some, like the covered screw hole I've tweaked the design for but other's like the XT-60 heater connectors haven't been done as they require an entire board redesign, maybe at a later time....
  
 #### Some of the smaller problems I've managed to fix:
----
 1. One of the orange fire accent pieces crossed over a screw hole, that just needed altering in CAD.
 2. There is no support in the middle between the two sides, this makes the lid sit awkwardly and not flush, and it doesn't feel robust enough. I modelled a quick bracket that crosses between the two sides, which should in theory fix the problem and is included in the CAD file.
 3. The PCB also has no connections for the thermistor, I added these later on manually by soldering straight to the unused GPIO pins of the RP2040 Zero board.
@@ -132,23 +133,21 @@ There were many design issues I found during assembly and use. Some of them were
 5. The I2C pins have also been moved from GPIO 0/1 to the second channel GPIO 2/3 manually with jumper wires, I think GPIO pin 0 may have been faulty as none of the devices worked on that channel but they worked just fine on the other channel and I wasn't reading and GPIO output on pin 0 either. This is probably just a random bad board.
 
 #### Several other bigger problems...
----
 1. The connections to the GND pin of the display and the heater wires were very hard to solder on to the PCB due to the large copper area. That togethor with the lack of use of connectors for other wires made it really hard to troubleshoot/solder properly in the little space there was. So in future I would very definetly use JST connectors for the smaller wires and larger XT60 connectors for the heater wires.
 
 2. The very large PETG pieces were designed to take up all the space on most common printer bed plates to make printing and assembly easier, being 200x200mm. However, this made them very wide and very flat, causing LOTS of warping which in turn actually made a clean assembly very difficult. A fix for this would be making the pieces smaller and devising a different, better way to attach them togethor. Best idea would be printing the pieces vertically, and so reducing warping on the thinner axis of the piece, and the reduced layer adhesion could then be made up for by alternating the smaller pieces so the layer lines don't line up.
 
-3. This isn't neccessiraly an issue but rather an improvement, instead of having one single unit that holds two spools, as is takes up more space than needed, lots of space can be saved by compressing the unit down to just 1 spool and economising on space. A smaller unit would also be easier to print, assemble and test as there would be less complexity involved and less waste if things go wrong. And to make up for the reduction in filament spool capacity, the units could be made modular, to share the same power supply, and automatically connect togethor.
+3. This isn't neccessiraly an issue but rather an improvement, instead of having one single unit that holds two spools, as is takes up more space than needed, lots of space can be saved by compressing the unit down to just 1 spool and economising on space. A smaller unit would also be easier to print, assemble and test as there would be less complexity involved and less waste if things go wrong. And to make up for the reduction in filament spool capacity, the units could be made modular, to share the same power supply, and automatically connect togethor. 
 
 #### Overcomplicated filament spool holder:
----
 Another not issue, but rather inconvenience is how overcomplicated the spool holder is. It works and does it's job but is very likely to break, in fact it's the piece that would probably break first. Assembly of that piece in particular is also very difficult, both the large amounts of supergluing required for all the small pieces and lining up of the gear racks and spur gear when putting togethor the moving pieces, accidentally turning the spur gear too far, or losing the limiter piece will just make all the gear racks fall out, which is very stresfull. So in future I would use a more simpler mechanism to reduce the complexity.
 
 #### Insulation:
----
 I also really overlooked insulation... The two "left" and "right" pieces scrwe togethor very flush with the heated inserts so there is no risk of escaping air there, however there are large gaps inbetween the door and the two side pieces. This means that any heated air will likely just rise to the top and escape. Adding the cross beams to right the pieces and reduce the gap does help slightly but it's still not properly air sealed. However, besides that gap, the rest of the unit is sealed to a satisfying degree so that air won't escape too easilly.
 
 Even so, if I do redesign the unit in future with the "1 spool modular" idea I would use the latching lock mechanisms on airtight food containers and posssibly even add a space in the walls to add insulation, however the space inbetween the infill should already provide pretty good insultation.
 
+---
 <br clear="all">
 
 
