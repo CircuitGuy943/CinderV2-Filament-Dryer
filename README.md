@@ -10,7 +10,6 @@
 &nbsp;
 [![GitHub stars](https://img.shields.io/github/stars/CircuitGuy943/CinderV2-Filament-Dryer?style=flat&color=yellow)](https://github.com/CircuitGuy943/CinderV2-Filament-Dryer/stargazers)
 
-1. Make fusion 3D Renders
 3. What Cinder is, why you built it, and what you wanted to improve over your previous dryer. Put your best render or finished-build photo here.
 4. What is finished, what has been tested, and what still needs work. Distinguish planned features from working ones.
 5. Explain the path of the air and filament, how the heaters and fans work together, and how the controller uses sensor readings. A labeled diagram would help.
@@ -39,10 +38,10 @@ Code to-do-list:
 
 - [Overview](#overview)
     - [Features](#features)
-    - [Expanding Rack Design](#expanding-rack-design)
-    - [PCB Design](#pcb-design)
+    - [CAD Design](#cad-design)
+        - [Expanding Spool Holder Design](#expanding-spool-holder-design)
+        - [PCB Design](#pcb-design)
     - [Firmware](#firmware)
-    - [Specification](#specification)
     - [Future Improvements](#future-improvements)
 - [Make your own!](#make-your-own)
     - [Bill of materials](#bill-of-materials)
@@ -66,6 +65,10 @@ There is also space for a custom stepper-motor powered filament extruder to aid 
 
 
 ### Features:
+---
+
+Ask AI how to expand
+
 - I2C 128x64 OLED display
 - 2x NCP Thermistor support
 - SHT4x support
@@ -76,13 +79,20 @@ There is also space for a custom stepper-motor powered filament extruder to aid 
 <br clear="all">
 
 
+### CAD Design:
+---
+<br clear="all">
 
-### Expanding Rack Design:
+
+
+### Expanding Spool Holder Design:
+---
 <br clear="all">
 
 
 
 ### PCB Design:
+---
 <img src="Pictures\PCB\main_schematic3.png" alt="Image of main PCB Circuit" width=520/> <img src="Pictures\PCB\flex_heater_schematic.png" alt="Image of main PCB Circuit" width=274/>
 
 ***Note**: Most of these component choices are based on the lowest possible cost/ease of assembly at home. Not efficiency. Feel free to modify the PCB*
@@ -99,7 +109,6 @@ For routing the PCB, I mostly had to be careful with the high power traces for t
 <img src="Pictures\PCB\pcb_front_v2.png" alt="Image of main PCB Circuit" width=390/> <img src="Pictures\PCB\pcb_back_v2.png" alt="Image of main PCB Circuit" width=390/>
 <img src="Pictures\PCB\flex_heater_pcb1.png" alt="Image of main PCB Circuit" width=785/>
 
----
 <br clear="all">
 
 
@@ -109,17 +118,6 @@ For routing the PCB, I mostly had to be careful with the high power traces for t
 <br clear="all">
 
 
-
-### Specification:
----
-Ask AI how to build a specification section.
-
-Power: 90W minimum, the heater and the PCB traces/MOSFETS are designed to comfortably run within those limits. So check the MOSFET specifications you are using if you want to modify power usage by changing the heaters.
-
-Voltage: The system is designed to run on my laptop charger, which supplies 19V, however as long as the 5V regulator and MOSFETS can run on the specified voltage, it could run higher. I also used 24V fans as that's closest to 19V. However BEWARE that running a higher voltage means you will have to modify the heater design AND check the traces/power specifications so the system can run the new power profile.
-
----
-<br clear="all">
 
 ### Future Improvements:
 ---
@@ -137,7 +135,9 @@ There were many design issues I found during assembly and use. Some of them were
 
 2. The very large PETG pieces were designed to take up all the space on most common printer bed plates to make printing and assembly easier, being 200x200mm. However, this made them very wide and very flat, causing LOTS of warping which in turn actually made a clean assembly very difficult. A fix for this would be making the pieces smaller and devising a different, better way to attach them togethor. Best idea would be printing the pieces vertically, and so reducing warping on the thinner axis of the piece, and the reduced layer adhesion could then be made up for by alternating the smaller pieces so the layer lines don't line up.
 
-3. This isn't neccessiraly an issue but rather an improvement, instead of having one single unit that holds two spools, as is takes up more space than needed, lots of space can be saved by compressing the unit down to just 1 spool and economising on space. A smaller unit would also be easier to print, assemble and test as there would be less complexity involved and less waste if things go wrong. And to make up for the reduction in filament spool capacity, the units could be made modular, to share the same power supply, and automatically connect togethor. 
+3. Spools are hard to replace. This might seem like a very stupid issue for a filament dryer but sadly due to the weight of 1kg spools and the tight spacing it's hard to add or remove them. This is because to replace a spool you need to remove the expanding spool holder system; this in itself can be difficult due to the tolerances needed for it to fit snuggly in place. And then the spool is heavy and has to be extracted from the tight entrance. This togethor with flimsy thin sides makes it quite difficult to remove them easily. Like the others, this requires redesigning the entire system and is not worth it.
+
+4. This isn't neccessiraly an issue but rather an improvement, instead of having one single unit that holds two spools, as is takes up more space than needed, lots of space can be saved by compressing the unit down to just 1 spool and economising on space. A smaller unit would also be easier to print, assemble and test as there would be less complexity involved and less waste if things go wrong. And to make up for the reduction in filament spool capacity, the units could be made modular, to share the same power supply, and automatically connect togethor. 
 
 #### Overcomplicated filament spool holder:
 Another not issue, but rather inconvenience is how overcomplicated the spool holder is. It works and does it's job but is very likely to break, in fact it's the piece that would probably break first. Assembly of that piece in particular is also very difficult, both the large amounts of supergluing required for all the small pieces and lining up of the gear racks and spur gear when putting togethor the moving pieces, accidentally turning the spur gear too far, or losing the limiter piece will just make all the gear racks fall out, which is very stresfull. So in future I would use a more simpler mechanism to reduce the complexity.
@@ -147,7 +147,6 @@ I also really overlooked insulation... The two "left" and "right" pieces scrwe t
 
 Even so, if I do redesign the unit in future with the "1 spool modular" idea I would use the latching lock mechanisms on airtight food containers and posssibly even add a space in the walls to add insulation, however the space inbetween the infill should already provide pretty good insultation.
 
----
 <br clear="all">
 
 
@@ -157,7 +156,14 @@ Even so, if I do redesign the unit in future with the "1 spool modular" idea I w
 
 ## Make your own!
 
+Ask AI how to build a specification section.
+
+Power: 90W minimum, the heater and the PCB traces/MOSFETS are designed to comfortably run within those limits. So check the MOSFET specifications you are using if you want to modify power usage by changing the heaters.
+
+Voltage: The system is designed to run on my laptop charger, which supplies 19V, however as long as the 5V regulator and MOSFETS can run on the specified voltage, it could run higher. I also used 24V fans as that's closest to 19V. However BEWARE that running a higher voltage means you will have to modify the heater design AND check the traces/power specifications so the system can run the new power profile.
+
 ### Bill of materials:
+
 
 
 - The actual print (alot, probably like 1-2kg+)

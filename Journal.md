@@ -1,11 +1,10 @@
 
-Feb 1, 2026 1.5h
+`Feb 1, 2026, 1.5h`
 I'M DONE!!! (At least just the CAD design). I've finished adding that filament pusher module thing (It's kind of a stretch whether it'll actually work or not, if it doesn't work then it's fine, as I can just use the dryer without that while printing, and I don't have to print with the spool inside the dryer. And I also tweaked a few other small things to make it printable, including that leg, and now I should be done and ready to print (probably will be a lot to print sadly, a few spools maybe...). Now just for the firmware then SHIP TIME!!
 
 https://github.com/CircuitGuy943/CinderV2-Filament-Dryer/blob/main/Pictures/fusion15.1.png
 
-Tools: Fusion360
-Jan 29, 2026 4.0h
+`Jan 29, 2026, 4.0h`
 I now want to add a system that uses a stepper motor with the premade filament grip/push thing off my old Bowden setup and a small IR distance sensor that automatically pushes a little bit of filament every time the sensor detects the filament line has gone taunt, meaning the dryer kind of pushes it's own filament whenever it detects filament is being pulled by something else. This is because my old dryer had the problem where the printer wouldn't be able to pull the filament or the line would go so taunt that it would pull the dryer itself or mess up the print. So I spent a decent amount of time modelling this stepper motor and the stuff that goes around it and made a start on the actual system that makes the filament line bend upwards to evade detection when no pulling is happening. After this feature of the dryer is done I should be practically done (besides firmware, which won't take too long).
 
 https://github.com/CircuitGuy943/CinderV2-Filament-Dryer/blob/main/Pictures/fusion13.1.png
